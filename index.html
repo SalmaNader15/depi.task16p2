@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en" >
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <input type="text" style="border: 1px solid black; border-radius: 10px;" >
+    <button style="width: 50px ; height: 20px;background-color: white; color: black; border: 1px solid black; border-radius: 10px; ">add</button>
+    <ul></ul>
+    
+</body>
+<script>
+    input=document.querySelector("input");
+    button=document.querySelector("button");
+    list=document.querySelector("ul");
+    let index;
+    let array=JSON.parse(localStorage.getItem("data"))||[];
+    button.addEventListener("click",add);
+    display();
+    function add() {
+        if (input.value.trim()) {
+            if (button.innerText==="edit") {
+                array[index]=input.value;
+                button.innerText="add";
+                index=null;
+            }
+            else
+            {
+                array.push(input.value);
+            }
+        localStorage.setItem("data",JSON.stringify(array));
+        input.value="";
+        console.log(array);
+        display();
+        }
+        
+    }
+    function display() {
+        list.innerHTML="";
+        array.forEach((element , index) => {
+            list.innerHTML+=`<li>${element}</li> <button onclick="deletedata(${index})" style="width: 50px ; height: 20px;background-color: white; color: black; border: 1px solid black; border-radius: 10px;">delete</button> <button onclick="editdata(${index})" style="width: 50px ; height: 20px;background-color: white; color: black; border: 1px solid black; border-radius: 10px; ">edit</button>`
+        });
+    }
+    function deletedata(i) {
+        array.splice(i,1);
+        localStorage.setItem("data",JSON.stringify(array));
+        display();
+    }
+    function editdata(i) {
+        input.value=array[i];
+        button.innerText="edit";
+        index=i;
+    }
+</script>
+</html>
